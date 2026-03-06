@@ -1,0 +1,42 @@
+
+
+fragments
+
+
+
+paging2
+
+
+
+@DateTimeFormat(pattern = "yyyy-MM-dd")
+
+
+
+ <input type="radio" th:field="*{gioitinh}" value="true" id="nam">
+    <label for="nam">Nam</label>
+
+    <input type="radio" th:field="*{gioitinh}" value="false" id="nu">
+    <label for="nu">Nữ</label>
+
+
+
+
+
+
+    @Component
+@RequiredArgsConstructor
+@Slf4j
+
+public class SchedulingTask {
+
+
+   private static final DateTimeFormatter dateTimeFormatter =
+        DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+
+    private final ProductService productService;  // final + constructor injection
+
+    @Scheduled(cron = "*/10 * * * * ?")
+    public void scheduleTaskWithCronExpression() {
+        log.info("Cron Task: Time - {}", dateTimeFormatter.format(LocalDateTime.now()));
+        log.info("Product in db: {}", productService.getAllProducts().size());
+    }

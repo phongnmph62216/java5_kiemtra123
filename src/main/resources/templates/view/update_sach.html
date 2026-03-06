@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h3>Update Product</h3>
+    <form th:action="@{/sachs/update/{id}(id=${sach.id})}" th:object="${sach}" method="POST">
+
+
+   <input type="text" th:field="*{masach}"
+                placeholder="masach">
+         <p th:if="${#fields.hasErrors('masach')}" class="error">Invalid Name</p>
+          <ul>
+             <li th:each="err : ${#fields.errors('masach')}" th:text="${err}"></li>
+         </ul>
+
+
+          <input type="text" th:field="*{tensach}"
+                placeholder="tensach">
+         <p th:if="${#fields.hasErrors('tensach')}" class="error">Invalid Name</p>
+          <ul>
+             <li th:each="err : ${#fields.errors('tensach')}" th:text="${err}"></li>
+         </ul>
+
+
+          <input type="text" th:field="*{theloai}"
+                placeholder="theloai">
+         <p th:if="${#fields.hasErrors('theloai')}" class="error">Invalid Name</p>
+          <ul>
+             <li th:each="err : ${#fields.errors('theloai')}" th:text="${err}"></li>
+         </ul>
+
+
+            <input type="number" th:field="*{gia}"
+                placeholder="gia">
+         <p th:if="${#fields.hasErrors('gia')}" class="error">Invalid Name</p>
+          <ul>
+             <li th:each="err : ${#fields.errors('gia')}" th:text="${err}"></li>
+         </ul>
+
+
+         <select th:field="*{tacgia.id}" >
+             <option value="" hidden>Please select...</option>
+             <option th:each="c : ${tacgias}"
+                     th:value="${c.id}"
+                     th:utext="${c.tenTacGia}"
+             >
+             </option>
+         </select>
+
+         <button type="submit">Save</button>
+
+
+
+                </form>
+
+    <hr>
+    <a th:href="@{/sachs}"> Back to List</a>
+
+</body>
+</html>
